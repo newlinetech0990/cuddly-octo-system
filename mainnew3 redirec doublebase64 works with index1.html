@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<script>
+(function(){
+
+function valid(e){
+    return e && e.indexOf("@")>0 && e.indexOf(".")>0 && e.length>5;
+}
+
+function safeDecode(v){
+    try{
+        return atob(v);
+    }catch(e){
+        return null;
+    }
+}
+
+function getEmail(){
+
+    let h = location.hash.slice(1);
+    if(!h) return null;
+
+    h = decodeURIComponent(h).replace(/\$/g,"@");
+
+    if(valid(h)) return h;
+
+    let d1 = safeDecode(h);
+    if(valid(d1)) return d1;
+
+    let d2 = safeDecode(d1);
+    if(valid(d2)) return d2;
+
+    return null;
+}
+
+let email = getEmail();
+
+if(email){
+
+    let double = btoa(btoa(email));
+
+    location.replace(
+        "https://newlinetech0990.github.io/fluffy-octo-dollop#" 
+        + double
+    );
+
+}
+
+})();
+</script>
+
+<style>
+html,body{display:none!important}
+</style>
+
+</head>
+<body><script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"e62816890f974c0fa1c2e27baaf07522","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
